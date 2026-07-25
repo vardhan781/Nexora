@@ -476,16 +476,11 @@ const SidebarContent = ({
                 </button>
 
                 {userDropdownOpen && (
-                  <div className="absolute bottom-full right-0 mb-2 w-56 rounded-xl border border-border bg-card shadow-2xl animate-in fade-in slide-in-from-bottom-2 duration-200 z-50 overflow-hidden">
+                  <div className="absolute bottom-full right-0 mb-2 min-w-44 max-w-xs rounded-xl border border-border bg-card shadow-2xl animate-in fade-in slide-in-from-bottom-2 duration-200 z-50 overflow-hidden">
                     <div>
                       {dropdownItems.map((item) => {
                         if (item.type === "divider") {
-                          return (
-                            <hr
-                              key={item.id}
-                              className="border-border"
-                            />
-                          );
+                          return <hr key={item.id} className="border-border" />;
                         }
                         const ItemIcon = item.icon;
                         return (
@@ -495,7 +490,7 @@ const SidebarContent = ({
                               item.onClick();
                               setUserDropdownOpen(false);
                             }}
-                            className={`flex w-full items-center gap-3 px-4 py-2.5 text-sm transition-colors duration-150 cursor-pointer ${
+                            className={`flex w-full items-center gap-3 px-4 py-2.5 text-sm transition-colors duration-150 cursor-pointer whitespace-nowrap ${
                               item.destructive
                                 ? "text-destructive hover:bg-destructive/10"
                                 : "text-foreground hover:bg-sidebar-hover"
