@@ -28,6 +28,9 @@ import {
   WalletCards,
   FileSpreadsheet,
   DollarSign,
+  ListTodo,
+  UserRoundCheck,
+  Flag,
 } from "lucide-react";
 
 export const iconMap = {
@@ -60,4 +63,8 @@ export const iconMap = {
   "leave-types": CalendarCheck,
   "my-requests": ClipboardList,
   "my-approvals": UserCheck,
+  tasks: ListTodo,
+  "manage-tasks": ClipboardList,
+  "my-tasks": UserRoundCheck,
+  "task-priority": Flag,
 };
