@@ -26,6 +26,8 @@ import EmployeeSalary from "./pages/EmployeeSalary";
 import Payroll from "./pages/Payroll";
 import TaskStatus from "./pages/TaskStatus";
 import TaskPriority from "./pages/TaskPriority";
+import Task from "./pages/Task";
+import MyTask from "./pages/MyTask";
 
 const App = () => {
   return (
@@ -246,6 +248,24 @@ const App = () => {
           element={
             <MainLayout>
               <TaskPriority />
+            </MainLayout>
+          }
+        />
+
+        <Route
+          path="/tasks/manage-tasks"
+          element={
+            <MainLayout>
+              <Task />
+            </MainLayout>
+          }
+        />
+
+        <Route
+          path="/tasks/my-tasks"
+          element={
+            <MainLayout>
+              <MyTask />
             </MainLayout>
           }
         />
