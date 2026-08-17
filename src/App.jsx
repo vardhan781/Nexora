@@ -28,6 +28,8 @@ import TaskStatus from "./pages/TaskStatus";
 import TaskPriority from "./pages/TaskPriority";
 import Task from "./pages/Task";
 import MyTask from "./pages/MyTask";
+import LeadStatus from "./pages/LeadStatus";
+import LeadSource from "./pages/LeadSource";
 
 const App = () => {
   return (
@@ -266,6 +268,24 @@ const App = () => {
           element={
             <MainLayout>
               <MyTask />
+            </MainLayout>
+          }
+        />
+
+        <Route
+          path="/masters/lead-status"
+          element={
+            <MainLayout>
+              <LeadStatus />
+            </MainLayout>
+          }
+        />
+
+        <Route
+          path="/masters/lead-source"
+          element={
+            <MainLayout>
+              <LeadSource />
             </MainLayout>
           }
         />

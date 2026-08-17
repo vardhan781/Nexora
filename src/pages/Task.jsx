@@ -265,7 +265,7 @@ const Task = () => {
       </div>
 
       <div className="rounded-xl border border-border bg-card p-5 shadow-sm">
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+        <div className="grid items-center grid-cols-1 gap-4 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <SearchBar
               placeholder="Search task code or title..."
