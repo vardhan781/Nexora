@@ -30,6 +30,7 @@ import Task from "./pages/Task";
 import MyTask from "./pages/MyTask";
 import LeadStatus from "./pages/LeadStatus";
 import LeadSource from "./pages/LeadSource";
+import Lead from "./pages/Lead";
 
 const App = () => {
   return (
@@ -286,6 +287,14 @@ const App = () => {
           element={
             <MainLayout>
               <LeadSource />
+            </MainLayout>
+          }
+        />
+        <Route
+          path="/crm/manage-leads"
+          element={
+            <MainLayout>
+              <Lead />
             </MainLayout>
           }
         />

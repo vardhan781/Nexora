@@ -34,6 +34,7 @@ import {
   RadioTower,
   ListChecks,
   UsersRound,
+  ChartNoAxesColumnIncreasing,
 } from "lucide-react";
 
 export const iconMap = {
@@ -56,6 +57,7 @@ export const iconMap = {
   attendance: CalendarDays,
   clock: CalendarClock,
   "dollar-sign": DollarSign,
+  "manage-leads": ChartNoAxesColumnIncreasing,
   check: CheckCircle2,
   balance: ArrowUpDown,
   leave: CalendarRange,
