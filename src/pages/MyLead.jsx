@@ -12,7 +12,9 @@ import {
   Calendar,
   CheckCircle2,
   FileUser,
+  Mail,
   MessageSquare,
+  Phone,
   User,
 } from "lucide-react";
 
@@ -79,7 +81,7 @@ const MyLead = () => {
 
   const fetchLeadSources = async () => {
     try {
-      const response = await api.get("/lead-source/lead-source");
+      const response = await api.get("/lead-source");
 
       if (response.data.success) {
         setLeadSources(response.data.data || []);
@@ -386,158 +388,221 @@ const MyLead = () => {
               <div
                 key={lead._id}
                 className="
-                  group
-                  rounded-xl
-                  border
-                  border-border
-                  bg-card
-                  p-5
-                  transition-all
-                  duration-300
-                  hover:border-primary/30
-                  hover:shadow-lg
-                "
+        group overflow-hidden rounded-2xl
+        border border-border
+        bg-card
+        shadow-sm
+        transition-all duration-300
+        hover:border-primary/30
+        hover:shadow-lg
+      "
               >
-                {/* Top Section */}
-                <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
-                  <div>
-                    <span className="text-xs font-medium uppercase tracking-widest text-muted-foreground">
-                      {lead.leadCode}
-                    </span>
+                <div className="p-5 sm:p-6">
+                  <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="rounded-md bg-muted px-2.5 py-1 text-xs font-semibold tracking-wide text-muted-foreground">
+                          {lead.leadCode}
+                        </span>
 
-                    <h3 className="mt-2 text-xl font-semibold text-foreground">
-                      {lead.leadName}
-                    </h3>
-
-                    {lead.companyName && (
-                      <div className="mt-1 flex items-center gap-2 text-sm text-muted-foreground">
-                        <Building2 className="h-4 w-4" />
-                        {lead.companyName}
+                        {lead.leadSource?.name && (
+                          <span className="rounded-md border border-border bg-background px-2.5 py-1 text-xs font-medium text-muted-foreground">
+                            {lead.leadSource.name}
+                          </span>
+                        )}
                       </div>
-                    )}
-                  </div>
 
-                  <StatusBadge
-                    text={lead.leadStatus?.name || "-"}
-                    variant={statusVariant}
-                    className="self-start"
-                  />
-                </div>
-
-                {/* Contact Information */}
-                <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
-                  <div className="flex items-center gap-3">
-                    <div className="rounded-lg bg-muted p-2">
-                      <User className="h-4 w-4 text-muted-foreground" />
-                    </div>
-
-                    <div>
-                      <p className="text-xs text-muted-foreground">Lead Name</p>
-
-                      <p className="font-medium text-foreground">
+                      <h3 className="mt-3 break-words text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
                         {lead.leadName}
+                      </h3>
+
+                      {lead.companyName && (
+                        <div className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
+                          <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-muted">
+                            <Building2 className="h-4 w-4" />
+                          </div>
+
+                          <span className="truncate">{lead.companyName}</span>
+                        </div>
+                      )}
+                    </div>
+
+                    <StatusBadge
+                      text={lead.leadStatus?.name || "-"}
+                      variant={statusVariant}
+                      className="self-start shrink-0"
+                    />
+                  </div>
+
+                  <div className="mt-7">
+                    <div className="mb-3">
+                      <p className="text-sm font-semibold text-foreground">
+                        Contact Information
                       </p>
+                      <p className="mt-0.5 text-xs text-muted-foreground">
+                        Lead contact details
+                      </p>
+                    </div>
+
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                      <div
+                        className="
+                group/contact flex min-w-0 items-center gap-3
+                rounded-xl border border-border
+                bg-muted/30 p-3.5
+                transition-colors
+                hover:border-primary/20
+                hover:bg-muted/50
+              "
+                      >
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10">
+                          <Mail className="h-4 w-4 text-primary" />
+                        </div>
+
+                        <div className="min-w-0">
+                          <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+                            Email
+                          </p>
+
+                          <p
+                            className="mt-0.5 truncate text-sm font-medium text-foreground"
+                            title={lead.email || undefined}
+                          >
+                            {lead.email || "No email available"}
+                          </p>
+                        </div>
+                      </div>
+
+                      {/* Mobile */}
+                      <div
+                        className="
+                group/contact flex min-w-0 items-center gap-3
+                rounded-xl border border-border
+                bg-muted/30 p-3.5
+                transition-colors
+                hover:border-primary/20
+                hover:bg-muted/50
+              "
+                      >
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-emerald-500/10">
+                          <Phone className="h-4 w-4 text-emerald-600" />
+                        </div>
+
+                        <div className="min-w-0">
+                          <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+                            Mobile Number
+                          </p>
+
+                          <p className="mt-0.5 truncate text-sm font-medium text-foreground">
+                            {lead.mobileNumber || "No mobile number available"}
+                          </p>
+                        </div>
+                      </div>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-3">
-                    <div className="rounded-lg bg-muted p-2">
-                      <Building2 className="h-4 w-4 text-muted-foreground" />
+                  <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    {/* Lead Name */}
+                    <div className="flex items-center gap-3 rounded-xl border border-border/70 bg-background p-3">
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-muted">
+                        <User className="h-4 w-4 text-muted-foreground" />
+                      </div>
+
+                      <div className="min-w-0">
+                        <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+                          Lead Name
+                        </p>
+
+                        <p className="mt-0.5 truncate text-sm font-medium text-foreground">
+                          {lead.leadName || "-"}
+                        </p>
+                      </div>
                     </div>
 
-                    <div>
-                      <p className="text-xs text-muted-foreground">
-                        Lead Source
-                      </p>
+                    {/* Created Date */}
+                    <div className="flex items-center gap-3 rounded-xl border border-border/70 bg-background p-3">
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-muted">
+                        <Calendar className="h-4 w-4 text-muted-foreground" />
+                      </div>
 
-                      <p className="font-medium text-foreground">
-                        {lead.leadSource?.name || "-"}
-                      </p>
+                      <div className="min-w-0">
+                        <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+                          Created
+                        </p>
+
+                        <p className="mt-0.5 truncate text-sm font-medium text-foreground">
+                          {lead.createdAt ? formatDate(lead.createdAt) : "-"}
+                        </p>
+                      </div>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-3">
-                    <div className="rounded-lg bg-muted p-2">
-                      <Calendar className="h-4 w-4 text-muted-foreground" />
-                    </div>
+                  {lead.remarks && (
+                    <div className="mt-5 rounded-xl border border-border bg-muted/20 p-4">
+                      <div className="flex items-start gap-3">
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber-500/10">
+                          <MessageSquare className="h-4 w-4 text-amber-600" />
+                        </div>
 
-                    <div>
-                      <p className="text-xs text-muted-foreground">Created</p>
+                        <div className="min-w-0">
+                          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                            Remarks
+                          </p>
 
-                      <p className="font-medium text-foreground">
-                        {lead.createdAt ? formatDate(lead.createdAt) : "-"}
-                      </p>
+                          <p className="mt-1.5 text-sm leading-6 text-foreground">
+                            {lead.remarks}
+                          </p>
+                        </div>
+                      </div>
                     </div>
-                  </div>
+                  )}
                 </div>
 
-                {/* Email / Mobile */}
-                <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
-                  <div>
-                    <p className="text-xs text-muted-foreground">Email</p>
+                <div className="border-t border-border bg-muted/20 px-5 py-4 sm:px-6">
+                  <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+                    {/* Metadata */}
+                    <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                      <Calendar className="h-3.5 w-3.5" />
 
-                    <p className="text-sm font-medium text-foreground">
-                      {lead.email || "No email available"}
-                    </p>
-                  </div>
-
-                  <div>
-                    <p className="text-xs text-muted-foreground">
-                      Mobile Number
-                    </p>
-
-                    <p className="text-sm font-medium text-foreground">
-                      {lead.mobileNumber || "No mobile number available"}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="my-5 border-t border-border" />
-
-                {/* Bottom Section */}
-                <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-                  <div>
-                    <span className="text-xs text-muted-foreground">
-                      Created{" "}
-                      {lead.createdAt ? formatDate(lead.createdAt) : "-"}
-                    </span>
-
-                    {lead.updatedAt && (
-                      <span className="ml-3 text-xs text-muted-foreground">
-                        Updated {formatDate(lead.updatedAt)}
+                      <span>
+                        Created date{" "}
+                        <span className="font-medium text-foreground">
+                          {lead.createdAt ? formatDate(lead.createdAt) : "-"}
+                        </span>
                       </span>
-                    )}
-                  </div>
-
-                  {/* Status Update */}
-                  <div className="flex items-center gap-2">
-                    <div className="min-w-45">
-                      <Select
-                        name={`leadStatus-${lead._id}`}
-                        value={
-                          selectedStatuses[lead._id] ||
-                          lead.leadStatus?._id ||
-                          ""
-                        }
-                        onChange={(e) =>
-                          handleStatusSelect(lead._id, e.target.value)
-                        }
-                        options={statusOptions}
-                        placeholder="Change Status"
-                        disabled={statusUpdating === lead._id}
-                      />
                     </div>
 
-                    <Button
-                      onClick={() => handleStatusChange(lead)}
-                      disabled={
-                        statusUpdating === lead._id ||
-                        !selectedStatuses[lead._id] ||
-                        selectedStatuses[lead._id] === lead.leadStatus?._id
-                      }
-                    >
-                      {statusUpdating === lead._id ? "Updating" : "Update"}
-                    </Button>
+                    {/* Status Update */}
+                    <div className="flex w-full flex-col gap-2 sm:flex-row lg:w-auto">
+                      <div className="w-full sm:min-w-45 lg:w-auto">
+                        <Select
+                          name={`leadStatus-${lead._id}`}
+                          value={
+                            selectedStatuses[lead._id] ||
+                            lead.leadStatus?._id ||
+                            ""
+                          }
+                          onChange={(e) =>
+                            handleStatusSelect(lead._id, e.target.value)
+                          }
+                          options={statusOptions}
+                          placeholder="Change Status"
+                          disabled={statusUpdating === lead._id}
+                        />
+                      </div>
+
+                      <Button
+                        onClick={() => handleStatusChange(lead)}
+                        disabled={
+                          statusUpdating === lead._id ||
+                          !selectedStatuses[lead._id] ||
+                          selectedStatuses[lead._id] === lead.leadStatus?._id
+                        }
+                        className="w-full sm:w-auto"
+                      >
+                        {statusUpdating === lead._id ? "Updating..." : "Update"}
+                      </Button>
+                    </div>
                   </div>
                 </div>
               </div>
