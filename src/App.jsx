@@ -32,6 +32,7 @@ import LeadStatus from "./pages/LeadStatus";
 import LeadSource from "./pages/LeadSource";
 import Lead from "./pages/Lead";
 import MyLead from "./pages/MyLead";
+import ManageClients from "./pages/ManageClients";
 
 const App = () => {
   return (
@@ -305,6 +306,15 @@ const App = () => {
           element={
             <MainLayout>
               <MyLead />
+            </MainLayout>
+          }
+        />
+
+        <Route
+          path="/client/manage-clients"
+          element={
+            <MainLayout>
+              <ManageClients />
             </MainLayout>
           }
         />

@@ -35,6 +35,8 @@ import {
   ListChecks,
   UsersRound,
   ChartNoAxesColumnIncreasing,
+  UserRound,
+  UserRoundCog,
 } from "lucide-react";
 
 export const iconMap = {
@@ -59,6 +61,9 @@ export const iconMap = {
   "dollar-sign": DollarSign,
   "manage-leads": ChartNoAxesColumnIncreasing,
   check: CheckCircle2,
+  "user-round": UserRound,
+  "users-round": UsersRound,
+  "user-round-cog": UserRoundCog,
   balance: ArrowUpDown,
   leave: CalendarRange,
   wallet: Wallet,
