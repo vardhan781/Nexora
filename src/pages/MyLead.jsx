@@ -4,6 +4,7 @@ import api from "../api/axios";
 import { Button } from "../components/Button";
 import { Select } from "../components/Select";
 import { StatusBadge } from "../components/StatusBadge";
+import { AlertDialog } from "../components/AlertDialog";
 import { SearchBar } from "../components/SearchBar";
 import Loader from "../components/Loader";
 
@@ -30,6 +31,9 @@ const MyLead = () => {
   const [loading, setLoading] = useState(false);
   const [statusUpdating, setStatusUpdating] = useState(null);
   const [selectedStatuses, setSelectedStatuses] = useState({});
+
+  const [convertModalOpen, setConvertModalOpen] = useState(false);
+  const [leadToConvert, setLeadToConvert] = useState(null);
 
   const [filters, setFilters] = useState({
     search: "",
@@ -149,6 +153,17 @@ const MyLead = () => {
       return;
     }
 
+    const selectedStatus = leadStatuses.find(
+      (status) => status._id === statusId,
+    );
+
+    // If user selected CONVERTED, show confirmation first.
+    if (selectedStatus?.code === "CONVERTED") {
+      setLeadToConvert(lead);
+      setConvertModalOpen(true);
+      return;
+    }
+
     setStatusUpdating(lead._id);
 
     try {
@@ -174,6 +189,41 @@ const MyLead = () => {
 
       toast.error(
         error.response?.data?.message || "Failed to update lead status",
+      );
+    } finally {
+      setStatusUpdating(null);
+    }
+  };
+
+  const confirmConvertLead = async () => {
+    if (!leadToConvert) return;
+
+    setStatusUpdating(leadToConvert._id);
+
+    try {
+      const response = await api.post(`/lead/${leadToConvert._id}/convert`);
+
+      if (response.data.success) {
+        toast.success(
+          response.data.message || "Lead converted to client successfully",
+        );
+
+        setSelectedStatuses((prev) => {
+          const updated = { ...prev };
+          delete updated[leadToConvert._id];
+          return updated;
+        });
+
+        setConvertModalOpen(false);
+        setLeadToConvert(null);
+
+        await fetchMyLeads();
+      }
+    } catch (error) {
+      console.error(error);
+
+      toast.error(
+        error.response?.data?.message || "Failed to convert lead to client",
       );
     } finally {
       setStatusUpdating(null);
@@ -412,7 +462,7 @@ const MyLead = () => {
                         )}
                       </div>
 
-                      <h3 className="mt-3 break-words text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
+                      <h3 className="mt-3 wrap-break-word text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
                         {lead.leadName}
                       </h3>
 
@@ -439,6 +489,7 @@ const MyLead = () => {
                       <p className="text-sm font-semibold text-foreground">
                         Contact Information
                       </p>
+
                       <p className="mt-0.5 text-xs text-muted-foreground">
                         Lead contact details
                       </p>
@@ -610,6 +661,24 @@ const MyLead = () => {
           })}
         </div>
       )}
+
+      {/* Convert Confirmation */}
+      <AlertDialog
+        open={convertModalOpen}
+        onOpenChange={setConvertModalOpen}
+        title="Convert Lead to Client"
+        description={`Are you sure you want to convert "${
+          leadToConvert?.leadName || ""
+        }" to a client? Please double-check before continuing. This will create a new client record and mark this lead as converted.`}
+        confirmText="Convert"
+        cancelText="Cancel"
+        loading={statusUpdating === leadToConvert?._id}
+        onConfirm={confirmConvertLead}
+        onCancel={() => {
+          setConvertModalOpen(false);
+          setLeadToConvert(null);
+        }}
+      />
     </div>
   );
 };
