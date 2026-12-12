@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Users, LogOut } from "lucide-react";
+import { UserRound, LogOut } from "lucide-react";
 import Header from "../components/Header";
 import Sidebar from "../components/Sidebar";
 import { AlertDialog } from "../components/AlertDialog";
@@ -10,6 +10,7 @@ const MainLayout = ({ children }) => {
   const [isMobile, setIsMobile] = useState(false);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [logoutOpen, setLogoutOpen] = useState(false);
+
   const navigate = useNavigate();
   const { user, menus, logout } = useAuth();
 
@@ -30,8 +31,10 @@ const MainLayout = ({ children }) => {
     const checkMobile = () => {
       setIsMobile(window.innerWidth < 768);
     };
+
     checkMobile();
     window.addEventListener("resize", checkMobile);
+
     return () => window.removeEventListener("resize", checkMobile);
   }, []);
 
@@ -39,8 +42,11 @@ const MainLayout = ({ children }) => {
     {
       id: "profile",
       label: "My Profile",
-      icon: Users,
-      onClick: () => console.log("Profile clicked"),
+      icon: UserRound,
+      onClick: () => {
+        navigate("/profile");
+        setIsSidebarOpen(false);
+      },
     },
     { id: "divider-1", type: "divider" },
     {
@@ -106,10 +112,12 @@ const MainLayout = ({ children }) => {
           onMenuClick={() => setIsSidebarOpen(true)}
           isMobile={isMobile}
         />
+
         <main className="flex-1 overflow-x-hidden overflow-y-auto bg-background p-4 md:p-6">
           {children}
         </main>
       </div>
+
       <AlertDialog
         open={logoutOpen}
         onOpenChange={setLogoutOpen}
