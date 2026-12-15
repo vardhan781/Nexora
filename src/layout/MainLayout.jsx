@@ -67,6 +67,7 @@ const MainLayout = ({ children }) => {
             role: user?.role?.roleName || "",
             avatar:
               `${user?.firstName?.[0] || ""}${user?.lastName?.[0] || ""}`.toUpperCase(),
+            profileImage: user?.employee?.profileImage || "",
             online: true,
           }}
           menus={menus}
@@ -100,6 +101,7 @@ const MainLayout = ({ children }) => {
             role: user?.role?.roleName || "",
             avatar:
               `${user?.firstName?.[0] || ""}${user?.lastName?.[0] || ""}`.toUpperCase(),
+            profileImage: user?.employee?.profileImage || "",
           }}
           menus={menus}
           dropdownItems={dropdownItems}

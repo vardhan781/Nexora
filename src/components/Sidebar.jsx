@@ -430,8 +430,18 @@ const SidebarContent = ({
                 className="relative shrink-0 cursor-pointer"
                 onClick={user.onClick}
               >
-                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-linear-to-br from-primary to-primary/80 text-primary-foreground font-semibold text-sm shadow-md">
-                  {user.avatar}
+                <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full shadow-md">
+                  {user.profileImage ? (
+                    <img
+                      src={user.profileImage}
+                      alt={user.name}
+                      className="h-full w-full object-cover"
+                    />
+                  ) : (
+                    <div className="flex h-full w-full items-center justify-center rounded-full bg-linear-to-br from-primary to-primary/80 text-primary-foreground font-semibold text-sm">
+                      {user.avatar}
+                    </div>
+                  )}
                 </div>
                 {user.online && (
                   <div className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-success rounded-full border-2 border-sidebar"></div>
@@ -627,6 +637,7 @@ const Sidebar = ({
         collapsed={collapsed}
         setCollapsed={setCollapsed}
         isMobile={true}
+        onMobileNav={onClose}
         user={user}
         menus={menus}
         dropdownItems={dropdownItems}

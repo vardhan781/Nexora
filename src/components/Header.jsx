@@ -106,8 +106,18 @@ const Header = ({ onMenuClick, isMobile }) => {
         </div>
 
         <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-linear-to-br from-primary to-primary/80 text-primary-foreground font-semibold text-sm shadow-md cursor-pointer hover:shadow-md transition-all duration-200">
-            {initials}
+          <div className="h-9 w-9 shrink-0 overflow-hidden rounded-full shadow-md cursor-pointer hover:shadow-md transition-all duration-200">
+            {displayUser?.employee?.profileImage ? (
+              <img
+                src={displayUser.employee.profileImage}
+                alt={fullName}
+                className="h-full w-full rounded-full object-cover"
+              />
+            ) : (
+              <div className="flex h-full w-full items-center justify-center rounded-full bg-linear-to-br from-primary to-primary/80 text-primary-foreground font-semibold text-sm">
+                {initials}
+              </div>
+            )}
           </div>
 
           <div className="hidden lg:block text-left">
