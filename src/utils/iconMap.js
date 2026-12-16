@@ -8,7 +8,6 @@ import {
   Briefcase,
   UserPlus,
   CalendarDays,
-  Clock,
   CheckCircle2,
   CalendarRange,
   Wallet,
@@ -37,6 +36,7 @@ import {
   ChartNoAxesColumnIncreasing,
   UserRound,
   UserRoundCog,
+  FolderClock,
 } from "lucide-react";
 
 export const iconMap = {
@@ -47,12 +47,14 @@ export const iconMap = {
   "users-round": UsersRound,
   list: MenuSquare,
   "list-checks": ListChecks,
+  "calendar-clock": CalendarClock,
   settings: Settings,
   key: KeyRound,
   "file-spreadsheet": FileSpreadsheet,
   building: Building2,
   briefcase: Briefcase,
   "radio-tower": RadioTower,
+  "folder-clock": FolderClock,
   employee: UserPlus,
   settings: Settings,
   "wallet-cards": WalletCards,

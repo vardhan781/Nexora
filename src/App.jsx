@@ -35,6 +35,7 @@ import MyLead from "./pages/MyLead";
 import ManageClients from "./pages/ManageClients";
 import MyClients from "./pages/MyClients";
 import Profile from "./pages/Profile";
+import MyTimesheet from "./pages/MyTimesheet";
 
 const App = () => {
   return (
@@ -335,6 +336,15 @@ const App = () => {
           element={
             <MainLayout>
               <Profile />
+            </MainLayout>
+          }
+        />
+
+        <Route
+          path="/timesheet/my-timesheet"
+          element={
+            <MainLayout>
+              <MyTimesheet />
             </MainLayout>
           }
         />
