@@ -13,10 +13,10 @@ import {
 } from "date-fns";
 import api from "../../api/axios";
 import AttendanceCalendarCell from "./AttendanceCalendarCell";
+import AttendanceCalendarListItem from "./AttendanceCalendarListItem";
 
 const AttendanceCalendar = ({ onSelectAttendance }) => {
   const [currentMonth, setCurrentMonth] = useState(new Date());
-
   const [attendance, setAttendance] = useState([]);
 
   const fetchAttendance = async () => {
@@ -41,13 +41,11 @@ const AttendanceCalendar = ({ onSelectAttendance }) => {
   }, [currentMonth]);
 
   const attendanceMap = {};
-
   attendance.forEach((item) => {
     attendanceMap[item.day] = item;
   });
 
   const monthStart = startOfMonth(currentMonth);
-
   const monthEnd = endOfMonth(currentMonth);
 
   const days = eachDayOfInterval({
@@ -56,7 +54,6 @@ const AttendanceCalendar = ({ onSelectAttendance }) => {
   });
 
   const startingDay = (getDay(monthStart) + 6) % 7;
-
   const emptySlots = Array.from({
     length: startingDay,
   });
@@ -65,8 +62,10 @@ const AttendanceCalendar = ({ onSelectAttendance }) => {
     <Card title="Attendance Calendar" description="Monthly attendance overview">
       <div className="flex justify-between items-center mb-5">
         <button
+          type="button"
           onClick={() => setCurrentMonth(subMonths(currentMonth, 1))}
           className="p-2 rounded hover:bg-muted cursor-pointer"
+          aria-label="Previous month"
         >
           <ChevronLeft />
         </button>
@@ -76,31 +75,51 @@ const AttendanceCalendar = ({ onSelectAttendance }) => {
         </h2>
 
         <button
+          type="button"
           onClick={() => setCurrentMonth(addMonths(currentMonth, 1))}
           className="p-2 rounded hover:bg-muted cursor-pointer"
+          aria-label="Next month"
         >
           <ChevronRight />
         </button>
       </div>
 
-      <div className="grid grid-cols-7 text-center font-medium text-muted-foreground mb-2">
-        {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((day) => (
-          <div key={day}>{day}</div>
-        ))}
+      <div className="hidden sm:block">
+        <div className="grid grid-cols-7 text-center font-medium text-muted-foreground mb-2">
+          {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((day) => (
+            <div key={day}>{day}</div>
+          ))}
+        </div>
+
+        <div className="grid grid-cols-7 gap-3">
+          {emptySlots.map((_, index) => (
+            <div key={`empty-${index}`} />
+          ))}
+
+          {days.map((day) => {
+            const dayNumber = day.getDate();
+
+            return (
+              <AttendanceCalendarCell
+                key={dayNumber}
+                day={dayNumber}
+                date={day}
+                today={isToday(day)}
+                attendance={attendanceMap[dayNumber]}
+                onClick={onSelectAttendance}
+              />
+            );
+          })}
+        </div>
       </div>
 
-      <div className="grid grid-cols-7 gap-3">
-        {emptySlots.map((_, index) => (
-          <div key={`empty-${index}`} />
-        ))}
-
+      <div className="sm:hidden space-y-2.5">
         {days.map((day) => {
           const dayNumber = day.getDate();
 
           return (
-            <AttendanceCalendarCell
+            <AttendanceCalendarListItem
               key={dayNumber}
-              day={dayNumber}
               date={day}
               today={isToday(day)}
               attendance={attendanceMap[dayNumber]}

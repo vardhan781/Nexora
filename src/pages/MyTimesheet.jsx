@@ -503,9 +503,14 @@ const MyTimesheet = () => {
               {weekDates.map((dateKey) => {
                 const attMin = attendanceMinutesMap[dateKey] || 0;
                 const loggedMin = getDayLoggedMinutes(dateKey);
-                const attDec = formatDecimalHrs(attMin);
-                const loggedDec = formatDecimalHrs(loggedMin);
-                const isMismatch = attDec !== loggedDec;
+                const remMin = attMin - loggedMin;
+                const isMatched = remMin === 0;
+                const isOver = remMin < 0;
+
+                const remFormatted =
+                  remMin < 0
+                    ? `-${formatDecimalHrs(Math.abs(remMin))}`
+                    : formatDecimalHrs(remMin);
 
                 return (
                   <th
@@ -517,11 +522,17 @@ const MyTimesheet = () => {
                     </div>
 
                     <div
-                      className={`mt-1 text-xs font-semibold ${
-                        isMismatch ? "text-destructive" : "text-green-600"
+                      className={`mt-1 text-xs font-semibold tabular-nums ${
+                        isOver
+                          ? "text-destructive"
+                          : isMatched
+                            ? "text-success"
+                            : loggedMin > 0
+                              ? "text-warning"
+                              : "text-muted-foreground"
                       }`}
                     >
-                      {attDec}h / {loggedDec}h
+                      {formatDecimalHrs(loggedMin)} / {remFormatted}
                     </div>
                   </th>
                 );
