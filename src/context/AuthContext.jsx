@@ -1,8 +1,5 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import api from "../api/axios";
-import { iconMap } from "../utils/iconMap";
-import { useLocation, useNavigate } from "react-router-dom";
-import Loader from "../components/Loader";
 
 const AuthContext = createContext();
 
@@ -10,15 +7,10 @@ const transformMenus = (menus) =>
   menus.map((menu) => ({
     id: menu._id,
     title: menu.menuName,
+    menuCode: menu.menuCode,
     path: menu.route,
     icon: menu.icon,
-    children:
-      menu.children?.map((child) => ({
-        id: child._id,
-        title: child.menuName,
-        path: child.route,
-        icon: child.icon,
-      })) || [],
+    children: transformMenus(menu.children || []),
   }));
 
 export const AuthProvider = ({ children }) => {
@@ -26,20 +18,21 @@ export const AuthProvider = ({ children }) => {
   const [menus, setMenus] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  const navigate = useNavigate();
-  const location = useLocation();
-
   const login = async (email, password) => {
-    const response = await api.post("/auth/login", { email, password });
+    setLoading(true);
+    try {
+      const response = await api.post("/auth/login", { email, password });
+      const { token } = response.data.data;
 
-    const { token } = response.data.data;
+      localStorage.setItem("token", token);
 
-    localStorage.setItem("token", token);
+      await getCurrentUser();
+      await getSidebarMenus();
 
-    await getCurrentUser();
-    await getSidebarMenus();
-
-    return response.data;
+      return response.data;
+    } finally {
+      setLoading(false);
+    }
   };
 
   const logout = () => {

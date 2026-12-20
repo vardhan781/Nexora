@@ -2,29 +2,13 @@ import { useState, useEffect, useRef } from "react";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import { createPortal } from "react-dom";
 import {
-  LayoutDashboard,
-  Shield,
+  TrendingUp,
   Users,
-  UserCog,
-  MenuSquare,
-  KeyRound,
-  Building2,
-  Briefcase,
-  UserPlus,
-  UserCheck,
-  CalendarDays,
-  Clock,
-  CheckCircle2,
-  CalendarRange,
-  FileText,
-  Wallet,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
   Settings,
   LogOut,
-  Menu,
-  X,
   Wrench,
 } from "lucide-react";
 import { iconMap } from "../utils/iconMap";
@@ -264,7 +248,7 @@ const SidebarContent = ({
 
         <nav className="flex-1 px-3 py-6 space-y-2 overflow-y-auto overflow-x-hidden content-start">
           {menus.map((menu) => {
-            const Icon = iconMap[menu.icon] || LayoutDashboard;
+            const Icon = iconMap[menu.icon] || TrendingUp;
             const currentMenuId = menu.id || menu._id;
 
             if (!menu.children || menu.children.length === 0) {
@@ -361,8 +345,7 @@ const SidebarContent = ({
                   {!collapsed && (
                     <div className="ml-4 pl-4 space-y-1.5 border-l-2 border-sidebar-border/60">
                       {menu.children.map((child) => {
-                        const ChildIcon =
-                          iconMap[child.icon] || LayoutDashboard;
+                        const ChildIcon = iconMap[child.icon] || TrendingUp;
                         const childId = child.id || child._id;
                         return (
                           <NavLink

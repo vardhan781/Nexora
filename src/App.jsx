@@ -37,301 +37,381 @@ import MyClients from "./pages/MyClients";
 import Profile from "./pages/Profile";
 import MyTimesheet from "./pages/MyTimesheet";
 import TeamTimesheets from "./pages/TeamTimesheets";
+import ProtectedRoute from "./components/ProtectedRoute";
+import Unauthorized from "./pages/Unauthorized";
 
 const App = () => {
   return (
     <>
       <Toaster position="top-center" />
-      <Routes>
-        <Route path="/login" element={<Login />} />
 
+      <Routes>
+        {/* Public Routes */}
+        <Route path="/login" element={<Login />} />
+        <Route path="/unauthorized" element={<Unauthorized />} />
+
+        {/* Dashboard */}
         <Route
           path="/"
           element={
-            <MainLayout>
-              <Dashboard />
-            </MainLayout>
+            <ProtectedRoute menuCode="DASHBOARD">
+              <MainLayout>
+                <Dashboard />
+              </MainLayout>
+            </ProtectedRoute>
           }
         />
 
+        {/* Security */}
         <Route
           path="/security/menus"
           element={
-            <MainLayout>
-              <Menus />
-            </MainLayout>
+            <ProtectedRoute menuCode="MENUS">
+              <MainLayout>
+                <Menus />
+              </MainLayout>
+            </ProtectedRoute>
           }
         />
 
         <Route
           path="/security/menu-rights"
           element={
-            <MainLayout>
-              <MenuRights />
-            </MainLayout>
+            <ProtectedRoute menuCode="MENU_RIGHTS">
+              <MainLayout>
+                <MenuRights />
+              </MainLayout>
+            </ProtectedRoute>
           }
         />
 
         <Route
           path="/security/roles"
           element={
-            <MainLayout>
-              <Roles />
-            </MainLayout>
+            <ProtectedRoute menuCode="ROLES">
+              <MainLayout>
+                <Roles />
+              </MainLayout>
+            </ProtectedRoute>
           }
         />
 
         <Route
           path="/security/users"
           element={
-            <MainLayout>
-              <Users />
-            </MainLayout>
+            <ProtectedRoute menuCode="USERS">
+              <MainLayout>
+                <Users />
+              </MainLayout>
+            </ProtectedRoute>
           }
         />
 
+        {/* Masters */}
         <Route
           path="/masters/departments"
           element={
-            <MainLayout>
-              <Departments />
-            </MainLayout>
+            <ProtectedRoute menuCode="DEPARTMENTS">
+              <MainLayout>
+                <Departments />
+              </MainLayout>
+            </ProtectedRoute>
           }
         />
 
         <Route
           path="/masters/designations"
           element={
-            <MainLayout>
-              <Designations />
-            </MainLayout>
+            <ProtectedRoute menuCode="DESIGNATIONS">
+              <MainLayout>
+                <Designations />
+              </MainLayout>
+            </ProtectedRoute>
           }
         />
 
         <Route
           path="/masters/employee-types"
           element={
-            <MainLayout>
-              <EmployeeTypes />
-            </MainLayout>
+            <ProtectedRoute menuCode="EMPLOYEE_TYPES">
+              <MainLayout>
+                <EmployeeTypes />
+              </MainLayout>
+            </ProtectedRoute>
           }
         />
 
         <Route
           path="/masters/employee-status"
           element={
-            <MainLayout>
-              <EmployeeStatus />
-            </MainLayout>
-          }
-        />
-
-        <Route
-          path="/manage/employees"
-          element={
-            <MainLayout>
-              <Employees />
-            </MainLayout>
+            <ProtectedRoute menuCode="EMPLOYEE_STATUS">
+              <MainLayout>
+                <EmployeeStatus />
+              </MainLayout>
+            </ProtectedRoute>
           }
         />
 
         <Route
           path="/masters/holiday"
           element={
-            <MainLayout>
-              <Holiday />
-            </MainLayout>
+            <ProtectedRoute menuCode="HOLIDAY">
+              <MainLayout>
+                <Holiday />
+              </MainLayout>
+            </ProtectedRoute>
           }
         />
 
         <Route
           path="/masters/shift"
           element={
-            <MainLayout>
-              <Shift />
-            </MainLayout>
+            <ProtectedRoute menuCode="SHIFT">
+              <MainLayout>
+                <Shift />
+              </MainLayout>
+            </ProtectedRoute>
           }
         />
 
         <Route
           path="/masters/request-status"
           element={
-            <MainLayout>
-              <RequestStatus />
-            </MainLayout>
+            <ProtectedRoute menuCode="REQUEST_STATUS">
+              <MainLayout>
+                <RequestStatus />
+              </MainLayout>
+            </ProtectedRoute>
           }
         />
 
         <Route
           path="/masters/attendance-status"
           element={
-            <MainLayout>
-              <AttendanceStatus />
-            </MainLayout>
+            <ProtectedRoute menuCode="ATTENDANCE_STATUS">
+              <MainLayout>
+                <AttendanceStatus />
+              </MainLayout>
+            </ProtectedRoute>
           }
         />
 
         <Route
           path="/masters/leave-types"
           element={
-            <MainLayout>
-              <LeaveTypes />
-            </MainLayout>
-          }
-        />
-
-        <Route
-          path="/manage/leave-balance"
-          element={
-            <MainLayout>
-              <LeaveBalance />
-            </MainLayout>
-          }
-        />
-
-        <Route
-          path="/leave/requests"
-          element={
-            <MainLayout>
-              <MyRequest />
-            </MainLayout>
-          }
-        />
-
-        <Route
-          path="/leave/approvals"
-          element={
-            <MainLayout>
-              <LeaveApproval />
-            </MainLayout>
+            <ProtectedRoute menuCode="LEAVE_TYPES">
+              <MainLayout>
+                <LeaveTypes />
+              </MainLayout>
+            </ProtectedRoute>
           }
         />
 
         <Route
           path="/masters/payroll-settings"
           element={
-            <MainLayout>
-              <PayrollSettings />
-            </MainLayout>
+            <ProtectedRoute menuCode="PAYROLL_SETTINGS">
+              <MainLayout>
+                <PayrollSettings />
+              </MainLayout>
+            </ProtectedRoute>
           }
         />
 
         <Route
           path="/masters/salary-components"
           element={
-            <MainLayout>
-              <SalaryComponents />
-            </MainLayout>
-          }
-        />
-
-        <Route
-          path="/payroll/employee-salary"
-          element={
-            <MainLayout>
-              <EmployeeSalary />
-            </MainLayout>
-          }
-        />
-
-        <Route
-          path="/payroll/payroll"
-          element={
-            <MainLayout>
-              <Payroll />
-            </MainLayout>
+            <ProtectedRoute menuCode="SALARY_COMPONENTS">
+              <MainLayout>
+                <SalaryComponents />
+              </MainLayout>
+            </ProtectedRoute>
           }
         />
 
         <Route
           path="/masters/task-status"
           element={
-            <MainLayout>
-              <TaskStatus />
-            </MainLayout>
+            <ProtectedRoute menuCode="TASK_STATUS">
+              <MainLayout>
+                <TaskStatus />
+              </MainLayout>
+            </ProtectedRoute>
           }
         />
 
         <Route
           path="/masters/task-priority"
           element={
-            <MainLayout>
-              <TaskPriority />
-            </MainLayout>
-          }
-        />
-
-        <Route
-          path="/tasks/manage-tasks"
-          element={
-            <MainLayout>
-              <Task />
-            </MainLayout>
-          }
-        />
-
-        <Route
-          path="/tasks/my-tasks"
-          element={
-            <MainLayout>
-              <MyTask />
-            </MainLayout>
+            <ProtectedRoute menuCode="TASK_PRIORITY">
+              <MainLayout>
+                <TaskPriority />
+              </MainLayout>
+            </ProtectedRoute>
           }
         />
 
         <Route
           path="/masters/lead-status"
           element={
-            <MainLayout>
-              <LeadStatus />
-            </MainLayout>
+            <ProtectedRoute menuCode="LEAD_STATUS">
+              <MainLayout>
+                <LeadStatus />
+              </MainLayout>
+            </ProtectedRoute>
           }
         />
 
         <Route
           path="/masters/lead-source"
           element={
-            <MainLayout>
-              <LeadSource />
-            </MainLayout>
+            <ProtectedRoute menuCode="LEAD_SOURCE">
+              <MainLayout>
+                <LeadSource />
+              </MainLayout>
+            </ProtectedRoute>
           }
         />
+
+        {/* Employee Management */}
+        <Route
+          path="/manage/employees"
+          element={
+            <ProtectedRoute menuCode="EMPLOYEES">
+              <MainLayout>
+                <Employees />
+              </MainLayout>
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/manage/leave-balance"
+          element={
+            <ProtectedRoute menuCode="LEAVE_BALANCES">
+              <MainLayout>
+                <LeaveBalance />
+              </MainLayout>
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Leave */}
+        <Route
+          path="/leave/requests"
+          element={
+            <ProtectedRoute menuCode="MY_REQUESTS">
+              <MainLayout>
+                <MyRequest />
+              </MainLayout>
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/leave/approvals"
+          element={
+            <ProtectedRoute menuCode="MY_APPROVALS">
+              <MainLayout>
+                <LeaveApproval />
+              </MainLayout>
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Payroll */}
+        <Route
+          path="/payroll/employee-salary"
+          element={
+            <ProtectedRoute menuCode="EMPLOYEE_SALARY">
+              <MainLayout>
+                <EmployeeSalary />
+              </MainLayout>
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/payroll/payroll"
+          element={
+            <ProtectedRoute menuCode="PAYROLL_SERVICE">
+              <MainLayout>
+                <Payroll />
+              </MainLayout>
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Tasks */}
+        <Route
+          path="/tasks/manage-tasks"
+          element={
+            <ProtectedRoute menuCode="MANAGE_TASKS">
+              <MainLayout>
+                <Task />
+              </MainLayout>
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/tasks/my-tasks"
+          element={
+            <ProtectedRoute menuCode="MY_TASKS">
+              <MainLayout>
+                <MyTask />
+              </MainLayout>
+            </ProtectedRoute>
+          }
+        />
+
+        {/* CRM */}
         <Route
           path="/crm/manage-leads"
           element={
-            <MainLayout>
-              <Lead />
-            </MainLayout>
+            <ProtectedRoute menuCode="MANAGE_LEADS">
+              <MainLayout>
+                <Lead />
+              </MainLayout>
+            </ProtectedRoute>
           }
         />
 
         <Route
           path="/crm/my-leads"
           element={
-            <MainLayout>
-              <MyLead />
-            </MainLayout>
+            <ProtectedRoute menuCode="MY_LEADS">
+              <MainLayout>
+                <MyLead />
+              </MainLayout>
+            </ProtectedRoute>
           }
         />
 
+        {/* Clients */}
         <Route
           path="/client/manage-clients"
           element={
-            <MainLayout>
-              <ManageClients />
-            </MainLayout>
+            <ProtectedRoute menuCode="MANAGE_CLIENTS">
+              <MainLayout>
+                <ManageClients />
+              </MainLayout>
+            </ProtectedRoute>
           }
         />
 
         <Route
           path="/client/my-clients"
           element={
-            <MainLayout>
-              <MyClients />
-            </MainLayout>
+            <ProtectedRoute menuCode="MY_CLIENTS">
+              <MainLayout>
+                <MyClients />
+              </MainLayout>
+            </ProtectedRoute>
           }
         />
 
+        {/* Profile */}
         <Route
           path="/profile"
           element={
@@ -341,21 +421,26 @@ const App = () => {
           }
         />
 
+        {/* Timesheet */}
         <Route
           path="/timesheet/my-timesheet"
           element={
-            <MainLayout>
-              <MyTimesheet />
-            </MainLayout>
+            <ProtectedRoute menuCode="MY_TIMESHEET">
+              <MainLayout>
+                <MyTimesheet />
+              </MainLayout>
+            </ProtectedRoute>
           }
         />
 
         <Route
           path="/timesheet/team-timesheets"
           element={
-            <MainLayout>
-              <TeamTimesheets />
-            </MainLayout>
+            <ProtectedRoute menuCode="TEAM_TIMESHEETS">
+              <MainLayout>
+                <TeamTimesheets />
+              </MainLayout>
+            </ProtectedRoute>
           }
         />
       </Routes>
