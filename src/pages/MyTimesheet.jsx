@@ -16,8 +16,10 @@ import { Modal } from "../components/Modal";
 import { Input } from "../components/Input";
 import { AlertDialog } from "../components/AlertDialog";
 import Loader from "../components/Loader";
+import { StatusBadge } from "../components/StatusBadge";
 
 const APP_TIMEZONE = "Asia/Kolkata";
+const ALLOWED_TIMESHEET_STATUSES = ["PRESENT", "HALF_DAY", "W_F_H", "LATE"];
 
 const getDateKey = (date) => {
   if (!date) return "";
@@ -221,6 +223,30 @@ const MyTimesheet = () => {
     return map;
   }, [attendance]);
 
+  const attendanceLookup = useMemo(() => {
+    const map = {};
+
+    attendance.forEach((record) => {
+      const key = getDateKey(record.attendanceDate);
+
+      if (!key) return;
+
+      map[key] = record;
+    });
+
+    return map;
+  }, [attendance]);
+
+  const isAttendanceAllowedOnDate = (dateKey) => {
+    const record = attendanceLookup[dateKey];
+
+    if (!record) return false;
+
+    const statusCode = (record.attendanceStatus?.code || "").toUpperCase();
+
+    return ALLOWED_TIMESHEET_STATUSES.includes(statusCode);
+  };
+
   const entryLookup = useMemo(() => {
     const map = {};
     entries.forEach((entry) => {
@@ -264,6 +290,7 @@ const MyTimesheet = () => {
     const existing = entryLookup[key];
 
     if (!isDraft) return;
+    if (!isAttendanceAllowedOnDate(dateKey)) return;
     if (!existing && !canAddEntryOnDate(task, dateKey, todayKey)) return;
 
     const currentHours = hoursMap[key] ?? "";
@@ -308,6 +335,11 @@ const MyTimesheet = () => {
     const key = `${dateKey}__${task._id}`;
     const existing = entryLookup[key];
     const nextDesc = description.trim();
+
+    if (!isAttendanceAllowedOnDate(dateKey)) {
+      toast.error("Timesheet entries are not allowed on this attendance day.");
+      return;
+    }
 
     if (!existing && !canAddEntryOnDate(task, dateKey, todayKey)) {
       toast.error("Entry is not allowed for this task on the selected date.");
@@ -429,13 +461,9 @@ const MyTimesheet = () => {
 
         <div className="flex items-center gap-2">
           {isSubmitted ? (
-            <span className="inline-flex items-center gap-1.5 rounded-lg bg-green-500/10 px-3 py-1.5 text-sm font-medium text-green-600">
-              <CheckCircle2 className="w-4 h-4" /> Submitted
-            </span>
+            <StatusBadge text="Submitted" variant="success" size="md" />
           ) : (
-            <span className="inline-flex items-center gap-1.5 rounded-lg bg-yellow-500/10 px-3 py-1.5 text-sm font-medium text-yellow-600">
-              <Clock className="w-4 h-4" /> Draft
-            </span>
+            <StatusBadge text="Draft" variant="warning" size="md" />
           )}
         </div>
       </div>
@@ -503,6 +531,10 @@ const MyTimesheet = () => {
               {weekDates.map((dateKey) => {
                 const attMin = attendanceMinutesMap[dateKey] || 0;
                 const loggedMin = getDayLoggedMinutes(dateKey);
+                const attendanceRecord = attendanceLookup[dateKey];
+                const attendanceStatus =
+                  attendanceRecord?.attendanceStatus?.name || "No Attendance";
+                const attendanceAllowed = isAttendanceAllowedOnDate(dateKey);
                 const remMin = attMin - loggedMin;
                 const isMatched = remMin === 0;
                 const isOver = remMin < 0;
@@ -519,6 +551,16 @@ const MyTimesheet = () => {
                   >
                     <div className="font-semibold text-foreground">
                       {formatDate(dateKey, { weekday: "short" })}
+                    </div>
+
+                    <div
+                      className={`mt-1 text-[10px] font-medium ${
+                        attendanceAllowed
+                          ? "text-success"
+                          : "text-muted-foreground"
+                      }`}
+                    >
+                      {attendanceStatus}
                     </div>
 
                     <div
@@ -584,20 +626,23 @@ const MyTimesheet = () => {
                       const key = `${dateKey}__${task._id}`;
                       const existing = entryLookup[key];
                       const isSaving = savingKey === key;
-                      const allowNew = canAddEntryOnDate(
-                        task,
-                        dateKey,
-                        todayKey,
-                      );
+                      const attendanceAllowed =
+                        isAttendanceAllowedOnDate(dateKey);
+
+                      const allowNew =
+                        attendanceAllowed &&
+                        canAddEntryOnDate(task, dateKey, todayKey);
 
                       const canEditExisting =
                         isDraft &&
+                        attendanceAllowed &&
                         dateKey <= todayKey &&
                         (!statusCode || statusCode === "IN_PROGRESS");
 
                       const cellDisabled =
                         isSaving ||
                         !isDraft ||
+                        !attendanceAllowed ||
                         (existing ? !canEditExisting : !allowNew);
 
                       return (
