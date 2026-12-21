@@ -156,7 +156,7 @@ const EmployeeStatus = () => {
         loading={loading}
         enableSerialNumber
         enableSearch
-        enableExport
+        enableExport={false}
         enablePagination
         defaultPageSize={10}
       />

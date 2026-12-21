@@ -148,7 +148,7 @@ const EmployeeJoiningExit = () => {
           "lastName",
           "officialEmail",
         ]}
-        enableExport
+        enableExport={false}
         enablePagination
         defaultPageSize={10}
       />

@@ -40,6 +40,7 @@ import TeamTimesheets from "./pages/TeamTimesheets";
 import ProtectedRoute from "./components/ProtectedRoute";
 import Unauthorized from "./pages/Unauthorized";
 import HRReport from "./pages/reports/HRReports/HRReport";
+import AttendanceReport from "./pages/reports/AttendanceReports/AttendanceReports";
 
 const App = () => {
   return (
@@ -452,6 +453,17 @@ const App = () => {
             <ProtectedRoute menuCode="REPORTS_HR">
               <MainLayout>
                 <HRReport />
+              </MainLayout>
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/reports/attendance"
+          element={
+            <ProtectedRoute menuCode="REPORTS_ATTENDANCE">
+              <MainLayout>
+                <AttendanceReport />
               </MainLayout>
             </ProtectedRoute>
           }

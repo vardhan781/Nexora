@@ -38,6 +38,7 @@ import {
   UserRoundCog,
   FolderClock,
   TrendingUp,
+  ClipboardCheck,
 } from "lucide-react";
 
 export const iconMap = {
@@ -46,6 +47,7 @@ export const iconMap = {
   "user-plus": UserPlus,
   "user-lock": UserCog,
   "users-round": UsersRound,
+  "clipboard-check": ClipboardCheck,
   list: MenuSquare,
   "list-checks": ListChecks,
   "calendar-clock": CalendarClock,
@@ -70,7 +72,7 @@ export const iconMap = {
   balance: ArrowUpDown,
   leave: CalendarRange,
   wallet: Wallet,
-  "dashboard": TrendingUp,
+  dashboard: TrendingUp,
   file: FileText,
   activity: Activity,
   "folder-cog": FolderCog,
