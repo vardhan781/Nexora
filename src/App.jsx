@@ -41,6 +41,7 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import Unauthorized from "./pages/Unauthorized";
 import HRReport from "./pages/reports/HRReports/HRReport";
 import AttendanceReport from "./pages/reports/AttendanceReports/AttendanceReports";
+import LeaveReport from "./pages/reports/LeaveReports/LeaveReport";
 
 const App = () => {
   return (
@@ -464,6 +465,17 @@ const App = () => {
             <ProtectedRoute menuCode="REPORTS_ATTENDANCE">
               <MainLayout>
                 <AttendanceReport />
+              </MainLayout>
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/reports/leave"
+          element={
+            <ProtectedRoute menuCode="REPORTS_LEAVE">
+              <MainLayout>
+                <LeaveReport />
               </MainLayout>
             </ProtectedRoute>
           }
