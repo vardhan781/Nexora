@@ -40,6 +40,7 @@ import {
   TrendingUp,
   ClipboardCheck,
   CalendarMinus2,
+  FileBarChart,
 } from "lucide-react";
 
 export const iconMap = {
@@ -56,7 +57,9 @@ export const iconMap = {
   settings: Settings,
   key: KeyRound,
   "file-spreadsheet": FileSpreadsheet,
+  "file-barchart": FileBarChart,
   building: Building2,
+  "clipboard-list": ClipboardList,
   briefcase: Briefcase,
   "radio-tower": RadioTower,
   "folder-clock": FolderClock,

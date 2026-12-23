@@ -42,6 +42,9 @@ import Unauthorized from "./pages/Unauthorized";
 import HRReport from "./pages/reports/HRReports/HRReport";
 import AttendanceReport from "./pages/reports/AttendanceReports/AttendanceReports";
 import LeaveReport from "./pages/reports/LeaveReports/LeaveReport";
+import TaskReport from "./pages/reports/TaskReports/TaskReport";
+import CRMReport from "./pages/reports/CRMReports/CRMReport";
+import PayrollReport from "./pages/reports/PayrollReports/PayrollReport";
 
 const App = () => {
   return (
@@ -476,6 +479,39 @@ const App = () => {
             <ProtectedRoute menuCode="REPORTS_LEAVE">
               <MainLayout>
                 <LeaveReport />
+              </MainLayout>
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/reports/tasks"
+          element={
+            <ProtectedRoute menuCode="REPORTS_TASKS">
+              <MainLayout>
+                <TaskReport />
+              </MainLayout>
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/reports/crm"
+          element={
+            <ProtectedRoute menuCode="REPORTS_CRM">
+              <MainLayout>
+                <CRMReport />
+              </MainLayout>
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/reports/payroll"
+          element={
+            <ProtectedRoute menuCode="REPORTS_PAYROLL">
+              <MainLayout>
+                <PayrollReport />
               </MainLayout>
             </ProtectedRoute>
           }
