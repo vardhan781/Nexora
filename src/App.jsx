@@ -46,6 +46,7 @@ import TaskReport from "./pages/reports/TaskReports/TaskReport";
 import CRMReport from "./pages/reports/CRMReports/CRMReport";
 import PayrollReport from "./pages/reports/PayrollReports/PayrollReport";
 import MyPayslips from "./pages/MyPayslips";
+import ResetUserPassword from "./pages/ResetUserPassword";
 
 const App = () => {
   return (
@@ -109,6 +110,17 @@ const App = () => {
             <ProtectedRoute menuCode="USERS">
               <MainLayout>
                 <Users />
+              </MainLayout>
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/security/reset-user-password"
+          element={
+            <ProtectedRoute menuCode="RESET_USER_PASSWORD">
+              <MainLayout>
+                <ResetUserPassword />
               </MainLayout>
             </ProtectedRoute>
           }

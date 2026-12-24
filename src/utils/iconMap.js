@@ -42,6 +42,7 @@ import {
   CalendarMinus2,
   FileBarChart,
   ReceiptText,
+  LockKeyhole,
 } from "lucide-react";
 
 export const iconMap = {
@@ -57,6 +58,7 @@ export const iconMap = {
   "calendar-clock": CalendarClock,
   settings: Settings,
   key: KeyRound,
+  "lock-key": LockKeyhole,
   "file-spreadsheet": FileSpreadsheet,
   "file-barchart": FileBarChart,
   building: Building2,
