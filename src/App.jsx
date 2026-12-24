@@ -45,6 +45,7 @@ import LeaveReport from "./pages/reports/LeaveReports/LeaveReport";
 import TaskReport from "./pages/reports/TaskReports/TaskReport";
 import CRMReport from "./pages/reports/CRMReports/CRMReport";
 import PayrollReport from "./pages/reports/PayrollReports/PayrollReport";
+import MyPayslips from "./pages/MyPayslips";
 
 const App = () => {
   return (
@@ -343,6 +344,17 @@ const App = () => {
             <ProtectedRoute menuCode="PAYROLL_SERVICE">
               <MainLayout>
                 <Payroll />
+              </MainLayout>
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/payroll/my-payslips"
+          element={
+            <ProtectedRoute menuCode="MY_PAYSLIPS">
+              <MainLayout>
+                <MyPayslips />
               </MainLayout>
             </ProtectedRoute>
           }

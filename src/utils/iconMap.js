@@ -41,6 +41,7 @@ import {
   ClipboardCheck,
   CalendarMinus2,
   FileBarChart,
+  ReceiptText,
 } from "lucide-react";
 
 export const iconMap = {
@@ -65,6 +66,7 @@ export const iconMap = {
   "folder-clock": FolderClock,
   employee: UserPlus,
   settings: Settings,
+  "receipt-text": ReceiptText,
   "wallet-cards": WalletCards,
   attendance: CalendarDays,
   clock: CalendarClock,
