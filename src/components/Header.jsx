@@ -1,11 +1,18 @@
 import { useState, useRef, useEffect } from "react";
 import { useAuth } from "../context/AuthContext";
-import { Bell, Moon, Sun, LogOut, User, X, Search, Menu } from "lucide-react";
+import { useNavigate, useLocation } from "react-router-dom";
+import { Bell, Moon, Sun, Menu } from "lucide-react";
 import { SearchBar } from "./SearchBar";
+import api from "../api/axios";
 
 const Header = ({ onMenuClick, isMobile }) => {
   const { user } = useAuth();
+  const navigate = useNavigate();
+  const location = useLocation();
+
   const notificationsRef = useRef(null);
+
+  const [unreadCount, setUnreadCount] = useState(0);
 
   const [isDarkMode, setIsDarkMode] = useState(() => {
     const savedTheme = localStorage.getItem("theme");
@@ -24,6 +31,20 @@ const Header = ({ onMenuClick, isMobile }) => {
       localStorage.setItem("theme", "light");
     }
   }, [isDarkMode]);
+
+  // Fetch unread notification count
+  useEffect(() => {
+    const fetchUnreadCount = async () => {
+      try {
+        const response = await api.get("/notification/unread-count");
+        setUnreadCount(response.data.data || 0);
+      } catch (error) {
+        console.error("Failed to fetch unread notifications:", error);
+      }
+    };
+
+    fetchUnreadCount();
+  }, [location.pathname]);
 
   const toggleTheme = () => {
     setIsDarkMode((prev) => !prev);
@@ -47,19 +68,6 @@ const Header = ({ onMenuClick, isMobile }) => {
 
   const userRole = getRoleName(displayUser?.role);
 
-  const notifications = [
-    { id: 1, title: "New user registered", time: "2 min ago", read: false },
-    { id: 2, title: "Leave request pending", time: "1 hour ago", read: false },
-    {
-      id: 3,
-      title: "System update completed",
-      time: "3 hours ago",
-      read: true,
-    },
-  ];
-
-  const unreadCount = notifications.filter((n) => !n.read).length;
-
   const handleSearch = (query) => {
     console.log("Searching for:", query);
   };
@@ -75,6 +83,7 @@ const Header = ({ onMenuClick, isMobile }) => {
             <Menu size={20} strokeWidth={1.5} />
           </button>
         )}
+
         <SearchBar
           className="w-70 hidden md:block"
           onSearch={handleSearch}
@@ -95,11 +104,16 @@ const Header = ({ onMenuClick, isMobile }) => {
         </button>
 
         <div className="relative" ref={notificationsRef}>
-          <button className="relative flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground hover:bg-sidebar-hover hover:text-foreground transition-all duration-200 cursor-pointer">
+          <button
+            onClick={() => navigate("/notifications")}
+            className="relative flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground hover:bg-sidebar-hover hover:text-foreground transition-all duration-200 cursor-pointer"
+            title="Notifications"
+          >
             <Bell size={18} strokeWidth={1.5} />
+
             {unreadCount > 0 && (
-              <span className="absolute -right-0.5 -top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-destructive text-xs font-medium text-white">
-                {unreadCount}
+              <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-destructive px-1 text-xs font-medium text-white">
+                {unreadCount > 99 ? "99+" : unreadCount}
               </span>
             )}
           </button>

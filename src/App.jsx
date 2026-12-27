@@ -47,6 +47,7 @@ import CRMReport from "./pages/reports/CRMReports/CRMReport";
 import PayrollReport from "./pages/reports/PayrollReports/PayrollReport";
 import MyPayslips from "./pages/MyPayslips";
 import ResetUserPassword from "./pages/ResetUserPassword";
+import MyNotifications from "./pages/MyNotifications";
 
 const App = () => {
   return (
@@ -447,6 +448,15 @@ const App = () => {
           element={
             <MainLayout>
               <Profile />
+            </MainLayout>
+          }
+        />
+
+        <Route
+          path="/notifications"
+          element={
+            <MainLayout>
+              <MyNotifications />
             </MainLayout>
           }
         />
